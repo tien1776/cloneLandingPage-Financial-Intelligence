@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #6e1527;
+  --color-maroon-deep: #3c0b14;
+  --color-ink: #000000;
+  --color-cream: #fffffb;
+  --color-lilac: #f9d4f8;
+  --color-coral: #ff2f45;
+
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-coral);
+    color: #fff;
+  }
+}
+
+/* thin uppercase technical label, used everywhere */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+}
+
+/* film grain. ::after so it never eats pointer events */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.grain-dark::after {
+  opacity: 0.28;
+  mix-blend-mode: soft-light;
+}
+
+/* engraved crops are light-on-maroon: screen keeps them fused to the section bg */
+.engraving {
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 99%);
+  mask-image: radial-gradient(closest-side, #000 58%, transparent 99%);
+}
+
+/* vertical ruler dashes down the hero edges */
+.ticks-y {
+  width: 18px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0 1px,
+    transparent 1px 12px
+  );
+}
+
+/* horizontal measuring rule */
+.ticks-x {
+  height: 9px;
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0 1px,
+    transparent 1px 7px
+  );
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 0.25s, background-color 0.25s, color 0.25s,
+    border-color 0.25s;
+}
+.pill:hover {
+  transform: translateY(-1px);
+}
+
+.card-hover {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.45);
+}
